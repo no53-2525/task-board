@@ -6,8 +6,41 @@
 
 - プロジェクト名: task-board
 - 目的: タスクを追加・完了切り替え・削除できるタスクボードアプリ
-- 技術スタック: React 19 + Vite（JavaScript / JSX）
 - データ: タスクは state で管理し、変更のたびに localStorage（キー `task-board.tasks`）へ保存する。起動時にそこから読み込む
+
+## デプロイ先
+
+https://no53-2525.github.io/task-board/
+
+## 技術スタック
+
+| 分類 | 使用技術 | バージョン |
+|---|---|---|
+| UI ライブラリ | React / React DOM | 19.3 |
+| ビルドツール | Vite（+ @vitejs/plugin-react） | 8.4（プラグイン 6.3） |
+| 言語 | JavaScript（JSX）。TypeScript は使っていない | — |
+| スタイル | 素の CSS（CSS Modules や Tailwind などは使っていない） | — |
+| 状態管理 | React の `useState` / `useEffect` のみ（外部ライブラリなし） | — |
+| データ保存 | ブラウザの localStorage（サーバーや DB はない） | — |
+| ホスティング | GitHub Pages（GitHub Actions で自動デプロイ） | — |
+
+- モジュールは ES Modules（`package.json` の `"type": "module"`）。
+- ライブラリを追加するときは、必要性をユーザーに確認してから入れる。
+
+## コンポーネントの命名規約
+
+いまは `App` だけだが、コンポーネントを増やすときは既存のコードに合わせて次のように書く。
+
+- **コンポーネント名**: PascalCase（例: `App`、`TaskItem`、`TaskForm`）。
+- **ファイル名**: コンポーネント名と同じにし、拡張子は `.jsx`（例: `src/TaskItem.jsx`）。1 ファイル 1 コンポーネントを基本にする。
+- **定義と export**: `export default function TaskItem() { ... }` のように関数宣言で書き、default export する。クラスコンポーネントは使わない。
+- **CSS ファイル**: コンポーネントと同じ名前にする（例: `TaskItem.css`）。
+- **CSS クラス名**: 小文字の kebab-case（例: `add-form`、`task-list`）。状態は修飾クラスを足して表す（例: 完了済みは `task done`）。
+- **イベントハンドラ**: 「動詞 + 対象」の camelCase（例: `addTask`、`toggleTask`、`deleteTask`）。props で渡すときは `onAdd`、`onToggle`、`onDelete` のように `on` で始める。
+- **state**: 名詞の camelCase と、`set` + PascalCase のセッター（例: `tasks` / `setTasks`、`text` / `setText`）。真偽値は `done` のように状態を表す名前にする。
+- **定数**: モジュールの先頭に UPPER_SNAKE_CASE で置く（例: `STORAGE_KEY`）。
+- **localStorage のキー**: `task-board.<データ名>` の形にする（例: `task-board.tasks`）。
+- **画面の文言**: 日本語で書く。アイコンだけのボタンなど文字が見えない要素には、日本語の `aria-label` を付ける。
 
 ## ディレクトリ構成
 
@@ -30,7 +63,6 @@ npm run preview  # ビルド結果の確認
 ## デプロイ（GitHub Pages）
 
 - `main` にプッシュすると `.github/workflows/deploy.yml` がビルドして GitHub Pages に公開する。
-- 公開 URL: https://no53-2525.github.io/task-board/
 - `vite.config.js` でビルド時の `base` を `/task-board/` にしている。リポジトリ名を変えたらここも合わせる。
 - リポジトリの Settings → Pages の Source は「GitHub Actions」にしておく必要がある。
 
