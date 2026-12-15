@@ -27,6 +27,13 @@ npm run preview  # ビルド結果の確認
 
 テストと Lint はまだ導入していない。プッシュ前は `npm run build` が通ることを確認する。
 
+## デプロイ（GitHub Pages）
+
+- `main` にプッシュすると `.github/workflows/deploy.yml` がビルドして GitHub Pages に公開する。
+- 公開 URL: https://no53-2525.github.io/task-board/
+- `vite.config.js` でビルド時の `base` を `/task-board/` にしている。リポジトリ名を変えたらここも合わせる。
+- リポジトリの Settings → Pages の Source は「GitHub Actions」にしておく必要がある。
+
 ## Git 運用ルール
 
 ### コードを変更するたびに GitHub へプッシュする
